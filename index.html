@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บทเรียนออนไลน์: ดาวฤกษ์ - ม.6 โลกดาราศาสตร์และอวกาศ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #070B19;
+            --bg-blue: #13244F;
+            --accent: #FFD700;
+            --text-light: #F0F4FF;
+            --text-dark: #2C3E50;
+            --card-glass: rgba(255, 255, 255, 0.15);
+            --card-border: rgba(255, 255, 255, 0.25);
+            
+            /* Tab Colors */
+            --tab1: rgba(255, 182, 193, 0.75); /* Pinkish */
+            --tab2: rgba(173, 216, 230, 0.75); /* Light Blue */
+            --tab3: rgba(255, 228, 181, 0.75); /* Moccasin */
+            --tab4: rgba(152, 251, 152, 0.75); /* Pale Green */
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans Thai', sans-serif;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-blue) 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .background-wrapper {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .stars {
+            position: absolute;
+            width: 100%; height: 100%;
+            background: transparent url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><circle cx="20" cy="50" r="1.5" fill="white" opacity="0.8"/><circle cx="150" cy="80" r="2" fill="white" opacity="0.6"/><circle cx="220" cy="200" r="1" fill="white" opacity="0.9"/><circle cx="50" cy="250" r="1.5" fill="white" opacity="0.5"/></svg>') repeat;
+            animation: twinkle 50s linear infinite;
+        }
+
+        .aurora {
+            position: absolute;
+            top: -20%; left: -20%; width: 140%; height: 60%;
+            background: radial-gradient(ellipse at 50% 50%, rgba(46, 204, 113, 0.2), transparent 60%);
+            filter: blur(60px);
+            animation: moveAurora 15s infinite alternate ease-in-out;
+            transform: rotate(-10deg);
+        }
+
+        .aurora.pink {
+            background: radial-gradient(ellipse at 50% 50%, rgba(155, 89, 182, 0.2), transparent 60%);
+            left: 20%; animation-delay: 5s;
+        }
+
+        @keyframes twinkle {
+            from { transform: translateY(0); }
+            to { transform: translateY(-300px); }
+        }
+
+        @keyframes moveAurora {
+            0% { transform: rotate(-10deg) translateX(-5%); }
+            100% { transform: rotate(-5deg) translateX(5%); }
+        }
+
+        .glass-card {
+            background: var(--card-glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            padding: 35px;
+            margin: 20px auto;
+            width: 90%;
+            max-width: 850px;
+            position: relative;
+            overflow: hidden;
+            color: #fff;
+        }
+
+        .glass-card.light-text { color: var(--text-dark); }
+
+        .shine::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -150%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            animation: shineEffect 10s infinite;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        @keyframes shineEffect {
+            0% { left: -150%; }
+            20% { left: 200%; }
+            100% { left: 200%; }
+        }
+
+        h1, h2, h3, h4 { text-align: center; margin-top: 0; }
+        .title-highlight { color: var(--accent); text-shadow: 0 2px 10px rgba(255, 215, 0, 0.3); }
+        .text-center { text-align: center; }
+        
+        input[type="text"], input[type="password"] {
+            width: 80%; max-width: 320px;
+            padding: 15px 20px; margin: 15px auto;
+            display: block;
+            border: 2px solid rgba(255,255,255,0.4);
+            border-radius: 18px;
+            background: rgba(255,255,255,0.2);
+            color: #fff;
+            font-family: inherit; font-size: 16px;
+            outline: none; transition: 0.3s;
+            text-align: center;
+        }
+        input::placeholder { color: rgba(255,255,255,0.7); }
+        input[type="text"]:focus, input[type="password"]:focus { 
+            border-color: var(--accent); background: rgba(255,255,255,0.3);
+        }
+
+        .btn {
+            padding: 14px 28px;
+            margin: 10px;
+            border: none;
+            border-radius: 20px;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+            color: #fff;
+            position: relative;
+            z-index: 20;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .btn-success { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); }
+        .btn-warning { background: linear-gradient(135deg, #f2994a 0%, #f2c94c 100%); color: #333;}
+        .btn-danger { background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%); }
+        
+        .btn:hover:not(:disabled) {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+        
+        .btn.locked {
+            background: rgba(100, 100, 100, 0.5); cursor: not-allowed; color: #aaa;
+            box-shadow: none; border: 1px solid rgba(255,255,255,0.1);
+        }
+        .btn.locked:hover { transform: none; box-shadow: none; }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .hidden { display: none !important; }
+
+        /* Folder Tabs UI (แบบแฟ้มเอกสาร) */
+        .folder-container {
+            width: 95%; max-width: 900px; margin-top: 30px; display: flex; flex-direction: column;
+        }
+        .folder-tabs {
+            display: flex; overflow-x: auto; white-space: nowrap; padding-left: 15px;
+            -ms-overflow-style: none; scrollbar-width: none;
+        }
+        .folder-tabs::-webkit-scrollbar { display: none; }
+        .folder-tab {
+            padding: 14px 22px; margin-right: 2px; border: none;
+            border-radius: 18px 25px 0 0; font-family: inherit; font-size: 15px; font-weight: 600;
+            color: #fff; cursor: pointer; transition: transform 0.3s ease;
+            box-shadow: inset 0 2px 5px rgba(255,255,255,0.4), 4px 0 10px rgba(0,0,0,0.2);
+            position: relative; z-index: 1; margin-bottom: -1px;
+        }
+        .folder-tab:hover:not(.locked):not(.active) { transform: translateY(-4px); }
+        .folder-tab.locked { background: #555 !important; color: #999; cursor: not-allowed; box-shadow: none; opacity: 0.8;}
+        
+        .folder-content {
+            background: rgba(250, 250, 250, 0.95); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border-radius: 0 20px 20px 20px; padding: 40px; color: #333;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5); position: relative; z-index: 2; min-height: 400px;
+        }
+        
+        /* เมื่อแท็บถูกเลือก (Active) ให้เชื่อมติดกับพื้นผิวกระดาษ */
+        .folder-tab.active {
+            background: rgba(250, 250, 250, 0.95) !important; color: #13244F !important;
+            z-index: 3; padding-bottom: 15px; margin-bottom: -1px;
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* สีประจำแต่ละแท็บตามเรฟเฟอเรนซ์ */
+        .tab-red { background: linear-gradient(to bottom, #ff4b2b, #b71c1c); }
+        .tab-orange { background: linear-gradient(to bottom, #ff9900, #cc5200); }
+        .tab-blue { background: linear-gradient(to bottom, #36D1DC, #2B32B2); }
+        .tab-green { background: linear-gradient(to bottom, #76b852, #497e25); }
+        .tab-purple { background: linear-gradient(to bottom, #9D50BB, #6E48AA); }
+        .tab-yellow { background: linear-gradient(to bottom, #F2C94C, #F2994A); color: #333; }
+        .tab-darkred { background: linear-gradient(to bottom, #cb2d3e, #ef473a); }
+        .tab-teal { background: linear-gradient(to bottom, #11998e, #38ef7d); color: #333; }
+
+        ul { margin-left: 20px; }
+        .emoji { font-size: 1.5em; vertical-align: bottom; }
+        
+        .credit-box {
+            margin-top: 20px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            font-size: 14px; opacity: 0.9;
+        }
+        .credit-box img { width: 80px; height: 80px; border-radius: 50%; border: 3px solid #fff; margin-bottom: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+
+        .timer { font-size: 28px; font-weight: bold; color: #FF4B2B; text-align: center; text-shadow: 0 2px 4px rgba(0,0,0,0.5);}
+        .options-grid { display: grid; gap: 12px; margin-top: 25px; }
+        .opt-btn { 
+            background: rgba(255,255,255,0.9); color: #333; 
+            border: 2px solid transparent; 
+            text-align: left; padding: 15px 25px; font-weight: 400; justify-content: flex-start;
+        }
+        .opt-btn:hover { border-color: var(--accent); }
+
+        /* Game Grid */
+        .game-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-top: 25px; }
+        .game-card {
+            background: rgba(255,255,255,0.9); color: #333; border-radius: 16px;
+            height: 100px; display: flex; align-items: center; justify-content: center;
+            font-weight: bold; cursor: pointer; text-align: center; padding: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2); transition: 0.3s; font-size: 14px;
+            user-select: none;
+        }
+        .game-card:hover { transform: translateY(-5px) scale(1.05); }
+        .game-card.matched { background: #A8E6CF; color: #1B5E20; opacity: 0.8; pointer-events: none; transform: scale(0.95); box-shadow: none;}
+        .game-card.selected { border: 3px solid #FFD700; transform: scale(1.05); background: #FFF9C4;}
+        
+        @media (max-width: 600px) { 
+            .game-grid { grid-template-columns: repeat(2, 1fr); } 
+            .game-card { height: 80px; font-size: 12px;}
+        }
+
+        /* Teacher Dashboard Table */
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: rgba(255,255,255,0.9); color: #333; border-radius: 12px; overflow: hidden;}
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #13244F; color: #fff; }
+
+        /* Custom Modal & Teacher Icon */
+        .custom-modal {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(7, 11, 25, 0.85); backdrop-filter: blur(10px);
+            z-index: 1000; display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+        }
+        .custom-modal.show {
+            opacity: 1; pointer-events: auto;
+        }
+        .custom-modal-content {
+            transform: scale(0.8); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .custom-modal.show .custom-modal-content {
+            transform: scale(1);
+        }
+        
+        .teacher-login-icon {
+            display: inline-flex; align-items: center; justify-content: center;
+            background: rgba(255,255,255,0.08); border-radius: 30px;
+            padding: 10px 20px; cursor: pointer; transition: all 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.15); margin-bottom: 15px; color: rgba(255,255,255,0.8);
+        }
+        .teacher-login-icon:hover {
+            background: rgba(255,255,255,0.2); transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.25); border-color: var(--accent); color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-wrapper">
+        <div class="stars"></div>
+        <div class="aurora"></div>
+        <div class="aurora pink"></div>
+    </div>
+
+    <div id="loginSection" class="glass-card shine text-center">
+        <h4>บทเรียนออนไลน์</h4>
+        <h1 class="title-highlight">⭐ ดาวฤกษ์ ⭐</h1>
+        <p>ระดับชั้น ม.6 | วิชา โลกดาราศาสตร์และอวกาศ</p>
+        
+        <div style="margin-top: 30px;">
+            <input type="text" id="usernameInput" placeholder="👤 กรอกชื่อ - นามสกุลของผู้เรียน">
+            <button class="btn btn-primary" onclick="loginStudent()">เข้าสู่บทเรียน 🚀</button>
+        </div>
+
+        <hr style="border: 1px solid rgba(255,255,255,0.2); margin: 30px 0;">
+        
+        <!-- Teacher Login Icon instead of form -->
+        <div class="teacher-login-icon" onclick="openTeacherModal()">
+            <span style="font-size: 20px; margin-right: 8px;">⚙️</span>
+            <span style="font-size: 14px;">ระบบหลังบ้านสำหรับครู</span>
+        </div>
+
+        <div class="credit-box">
+            <img src="https://i.postimg.cc/cHZ6YWt4/Untitled-design-2.png" alt="ครูพี่นัท">
+            <span>จัดทำโดย ครูพี่นัท</span>
+        </div>
+    </div>
+
+    <!-- Teacher Login Modal -->
+    <div id="teacherModal" class="custom-modal">
+        <div class="glass-card custom-modal-content text-center" style="max-width: 400px; padding: 40px; margin: auto;">
+            <h3 class="title-highlight" style="margin-bottom: 10px;">👩‍🏫 เข้าสู่ระบบครู</h3>
+            <p style="font-size: 14px; opacity: 0.9; margin-bottom: 25px;">กรุณากรอกรหัสผ่านเพื่อเข้าสู่ระบบหลังบ้าน</p>
+            <input type="password" id="modalTeacherPass" placeholder="🔑 รหัสผ่าน..." style="width: 100%; box-sizing: border-box; margin: 0 auto 10px auto;">
+            <p id="teacherLoginError" class="hidden" style="color: #ff4b2b; font-size: 14px; margin: 0; text-shadow: none;">❌ รหัสผ่านไม่ถูกต้อง</p>
+            <div style="margin-top: 25px; display: flex; justify-content: center; gap: 15px;">
+                <button class="btn btn-warning" onclick="submitTeacherLogin()">ยืนยัน</button>
+                <button class="btn" style="background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3);" onclick="closeTeacherModal()">ยกเลิก</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Alert Box -->
+    <div id="customAlertBox" class="custom-modal" style="z-index: 9999;">
+        <div class="glass-card custom-modal-content text-center" style="max-width: 350px; padding: 30px; margin: auto;">
+            <h3 id="customAlertTitle" class="title-highlight" style="margin-bottom: 15px;">ข้อความแจ้งเตือน</h3>
+            <p id="customAlertMessage" style="margin-bottom: 25px; font-size: 16px;"></p>
+            <button class="btn btn-primary" onclick="closeCustomAlert()">ตกลง</button>
+        </div>
+    </div>
+
+    <div id="teacherDashboard" class="glass-card hidden">
+        <h2 class="title-highlight">👩‍🏫 ระบบหลังบ้าน (ครู)</h2>
+        <button class="btn btn-danger" onclick="logout()" style="float: right;">ออกจากระบบ</button>
+        <h3>คะแนนผู้เรียน</h3>
+        <div style="overflow-x: auto;">
+            <table id="studentTable">
+                <thead>
+                    <tr>
+                        <th>ชื่อ - นามสกุล</th>
+                        <th>คะแนนก่อนเรียน</th>
+                        <th>คะแนนหลังเรียน</th>
+                        <th>พัฒนาการ</th>
+                    </tr>
+                </thead>
+                <tbody id="studentTableBody">
+                    <!-- Data Injected Here -->
+                </tbody>
+            </table>
+        </div>
+        <button class="btn btn-warning" onclick="clearAllData()" style="margin-top: 20px;">🗑️ ลบข้อมูลทั้งหมด</button>
+    </div>
+
+    <div id="mainDashboard" class="hidden" style="width: 100%; max-width: 900px; display: flex; flex-direction: column; align-items: center;">
+        
+        <div class="glass-card text-center shine" style="padding: 20px 30px; margin-top: 10px; width: 90%;">
+            <p style="margin: 0; font-size: 14px; opacity: 0.8; color: rgba(255,255,255,0.8);">บทเรียนออนไลน์ | ม.6 โลกดาราศาสตร์และอวกาศ</p>
+            <h2 class="title-highlight" style="margin: 10px 0;">⭐ หัวข้อ: ดาวฤกษ์ ⭐</h2>
+            <p style="font-size: 18px; color: #fff;">ยินดีต้อนรับ, <strong id="displayName" style="color: var(--accent);"></strong> 🧑‍🚀</p>
+            <button class="btn btn-danger" onclick="logout()" style="padding: 8px 20px; font-size:14px; margin-top: 10px;">🚪 ออกจากระบบ</button>
+        </div>
+
+        <!-- Folder Tabs Layout -->
+        <div class="folder-container">
+            <div class="folder-tabs" id="tabContainer">
+                <button id="btnPre" class="folder-tab tab-red" onclick="openTest('pre')">📝 ก่อนเรียน</button>
+                <button id="btnTab1" class="folder-tab tab-orange locked" onclick="showContent('tab1')">1️⃣ สมบัติ</button>
+                <button id="btnTab2" class="folder-tab tab-blue locked" onclick="showContent('tab2')">2️⃣ สีและสเปกตรัม</button>
+                <button id="btnTab3" class="folder-tab tab-green locked" onclick="showContent('tab3')">3️⃣ พลังงาน</button>
+                <button id="btnTab4" class="folder-tab tab-purple locked" onclick="showContent('tab4')">4️⃣ วิวัฒนาการ</button>
+                <button id="btnGame" class="folder-tab tab-yellow locked" onclick="showContent('game')">🎮 เกมจับคู่</button>
+                <button id="btnPost" class="folder-tab tab-darkred locked" onclick="openTest('post')">✅ หลังเรียน</button>
+                <button id="btnProg" class="folder-tab tab-teal locked" onclick="showContent('progress')">📈 พัฒนาการ</button>
+            </div>
+
+            <!-- Content Area (Body of the folder) -->
+            <div id="contentArea" class="folder-content hidden shine">
+                <!-- Dynamic Content Injected Here -->
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- ฐานข้อมูลแบบจำลอง (Questions) ---
+        const qaData = [
+            { q: "ดาวฤกษ์ (fixed star) เกิดจากการยุบตัวของสิ่งใด?", ans: "เนบิวลา (Nebula)", options: ["หลุมดำ", "อุกกาบาต", "เนบิวลา (Nebula)", "ดาวเคราะห์น้อย"] },
+            { q: "แหล่งพลังงานหลักที่อยู่ใจกลางของดาวฤกษ์เกิดจากปฏิกิริยาใด?", ans: "ปฏิกิริยาเทอร์โมนิวเคลียร์", options: ["ปฏิกิริยาเทอร์โมนิวเคลียร์", "ปฏิกิริยาเคมีสันดาป", "ปฏิกิริยาฟิชชัน", "การสลายตัวของกัมมันตภาพรังสี"] },
+            { q: "ความส่องสว่างสัมบูรณ์ (Absolute brightness) คิดที่ระยะห่างจากโลกเท่าใด?", ans: "10 พาร์เซก (pc)", options: ["1 พาร์เซก (pc)", "10 พาร์เซก (pc)", "100 พาร์เซก (pc)", "1,000 ปีแสง"] },
+            { q: "ดาวฤกษ์ที่มีโชติมาตรต่างกัน 1 ระดับ จะมีความส่องสว่างต่างกันกี่เท่า?", ans: "2.512 เท่า", options: ["1.5 เท่า", "2 เท่า", "2.512 เท่า", "10 เท่า"] },
+            { q: "ดาวฤกษ์ที่สังเกตด้วยตาเปล่าเห็นแสงริบหรี่ที่สุด มีโชติมาตรปรากฏเป็นเท่าใด?", ans: "6", options: ["1", "3", "6", "10"] },
+            { q: "แผนภาพ H-R (Hertzsprung-Russel) ใช้แสดงความสัมพันธ์ระหว่างสิ่งใด?", ans: "ความสว่าง และ อุณหภูมิผิว", options: ["อายุ และ มวลของดาว", "ความสว่าง และ อุณหภูมิผิว", "ระยะทาง และ ความสว่าง", "ขนาด และ ชนิดของดาวเคราะห์"] },
+            { q: "จากตารางสเปกตรัม ดาวที่มีสเปกตรัมชนิด O จะมีสีอะไรและอุณหภูมิเป็นอย่างไร?", ans: "สีน้ำเงิน, อุณหภูมิสูงที่สุด", options: ["สีแดง, อุณหภูมิต่ำที่สุด", "สีเหลือง, อุณหภูมิปานกลาง", "สีน้ำเงิน, อุณหภูมิสูงที่สุด", "สีขาว, อุณหภูมิต่ำที่สุด"] },
+            { q: "ดวงอาทิตย์ของเรา จัดอยู่ในสเปกตรัมชนิดใด?", ans: "G", options: ["O", "B", "G", "M"] },
+            { q: "การหาระยะห่างของดาวด้วยวิธีพารัลแลกซ์ (Parallax) ใช้ได้ดีกับดาวที่อยู่ระยะไม่เกินเท่าใด?", ans: "100 พาร์เซก", options: ["10 พาร์เซก", "100 พาร์เซก", "1,000 พาร์เซก", "ไม่มีขีดจำกัด"] },
+            { q: "วัฏจักรคาร์บอน ไนโตรเจน และออกซิเจน (CNO cycle) มักจะเกิดในดาวฤกษ์ประเภทใด?", ans: "ดาวฤกษ์มวลมาก", options: ["ดาวฤกษ์มวลน้อย", "ดาวแคระขาว", "ดาวฤกษ์มวลมาก", "ดาวแคระน้ำตาล"] },
+            { q: "ดวงดาวที่มีมวลตั้งต้นน้อยกว่า 0.08 เท่าของดวงอาทิตย์ (ไม่เกิดปฏิกิริยานิวเคลียร์) จะกลายเป็นสิ่งใด?", ans: "ดาวแคระน้ำตาล (Brown Dwarf)", options: ["ดาวยักษ์แดง", "ดาวนิวตรอน", "ดาวแคระน้ำตาล (Brown Dwarf)", "หลุมดำ"] },
+            { q: "เมื่อดวงอาทิตย์ของเราเผาผลาญเชื้อเพลิงไฮโดรเจนหมด จะขยายตัวกลายเป็นสิ่งใด?", ans: "ดาวยักษ์แดง (Red Giant)", options: ["ดาวยักษ์ใหญ่สีน้ำเงิน", "ดาวยักษ์แดง (Red Giant)", "ซูเปอร์โนวา", "หลุมดำ"] },
+            { q: "จุดจบวาระสุดท้ายของดวงอาทิตย์ (แกนกลางยุบตัวลง) จะกลายเป็นสิ่งใด?", ans: "ดาวแคระขาว (White Dwarf)", options: ["ดาวแคระขาว (White Dwarf)", "ดาวนิวตรอน", "หลุมดำ", "พัลซาร์"] },
+            { q: "วิวัฒนาการจุดจบของดาวฤกษ์มวลสูงมาก (มากกว่า 25 เท่าของดวงอาทิตย์) คืออะไร?", ans: "หลุมดำ (Black Hole)", options: ["ดาวแคระขาว", "หลุมดำ (Black Hole)", "ดาวยักษ์แดง", "ดาวแคระน้ำตาล"] },
+            { q: "ดาวฤกษ์ที่มีอุณหภูมิผิวต่ำที่สุด (2,500-3,500 K) คือสเปกตรัมชนิดใดและมีสีอะไร?", ans: "M, แดง", options: ["O, สีน้ำเงิน", "A, สีขาว", "G, สีเหลือง", "M, แดง"] }
+        ];
+
+        // --- เนื้อหาบทเรียน ---
+        const contentTabs = {
+            tab1: `
+                <div style="line-height: 1.8;">
+                    <h2 style="color: #d84315;"><span class="emoji">✨</span> 1. สมบัติของดาวฤกษ์</h2>
+                    <p>ดาวฤกษ์ (fixed star) คือ ก้อนแก๊สขนาดใหญ่ที่เกิดจากการยุบตัวของ <b>เนบิวลา (Nebula)</b> มีแสงสว่างในตัวเอง</p>
+                    <hr style="border-top:1px dashed #ccc; margin:15px 0;">
+                    <h3 style="color: #1565c0;">💡 ความส่องสว่างและโชติมาตร</h3>
+                    <ul>
+                        <li><b>ความส่องสว่างปรากฏ (Apparent brightness):</b> ความสว่างที่มองเห็นจากโลก (ขึ้นกับพลังงานและระยะทาง)</li>
+                        <li><b>ความส่องสว่างสัมบูรณ์ (Absolute brightness):</b> ความสว่างจริง (คิดที่ระยะห่างจากโลก 10 พาร์เซก หรือ 10 pc เสมอ)</li>
+                        <li><b>อันดับความสว่าง (โชติมาตร):</b> ตัวเลขยิ่งน้อยดาวยิ่งสว่าง 
+                            <ul>
+                                <li>ดาวที่สว่างที่สุด (ตาเปล่า) = โชติมาตร 1</li>
+                                <li>ดาวที่ริบหรี่ที่สุด (ตาเปล่า) = โชติมาตร 6</li>
+                                <li>โชติมาตรต่างกัน 1 จะสว่างต่างกัน <b>2.512 เท่า</b></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <hr style="border-top:1px dashed #ccc; margin:15px 0;">
+                    <h3 style="color: #1565c0;">📐 การหาระยะห่าง (วิธีพารัลแลกซ์)</h3>
+                    <p><b>Parallax</b> คือการปรากฏการณ์ความแตกต่างของตำแหน่งวัตถุเมื่อมองจากมุมต่างกัน (เช่น การโคจรของโลก) <i>ใช้ได้ดีกับดาวที่อยู่ไม่เกิน 100 pc</i></p>
+                </div>
+            `,
+            tab2: `
+                <div style="line-height: 1.8;">
+                    <h2 style="color: #1565c0;"><span class="emoji">🌈</span> 2. สี อุณหภูมิ และสเปกตรัม</h2>
+                    <p>สีของดาวมีความสัมพันธ์โดยตรงกับ <b>อุณหภูมิผิว</b> ของดาว (Thermal Radiation)</p>
+                    <ul>
+                        <li><span class="emoji">🔵</span> ดาวอายุน้อย, อุณหภูมิผิวสูง ➡️ <b>สีน้ำเงิน</b></li>
+                        <li><span class="emoji">🔴</span> ดาวอายุมาก, อุณหภูมิผิวต่ำ ➡️ <b>สีแดง</b></li>
+                    </ul>
+                    <h3 style="color: #2e7d32;">📊 ชนิดสเปกตรัม (O B A F G K M)</h3>
+                    <table style="width:100%; text-align:left; border-collapse:collapse; background:rgba(0,0,0,0.05); border-radius:10px; overflow:hidden;">
+                        <tr style="background:#13244F; color:#fff;">
+                            <th style="padding:10px;">สเปกตรัม</th><th style="padding:10px;">สี</th><th style="padding:10px;">อุณหภูมิ (K)</th>
+                        </tr>
+                        <tr><td style="padding:10px; border-bottom: 1px solid #ddd;"><b>O</b></td><td style="padding:10px; border-bottom: 1px solid #ddd;">น้ำเงิน-ขาว</td><td style="padding:10px; border-bottom: 1px solid #ddd;">28k - 50k</td></tr>
+                        <tr><td style="padding:10px; border-bottom: 1px solid #ddd;"><b>B</b>, <b>A</b></td><td style="padding:10px; border-bottom: 1px solid #ddd;">ขาว-น้ำเงิน, ขาว</td><td style="padding:10px; border-bottom: 1px solid #ddd;">7.5k - 28k</td></tr>
+                        <tr style="background:#FFF9C4;"><td style="padding:10px; border-bottom: 1px solid #ddd;"><b>G (ดวงอาทิตย์)</b></td><td style="padding:10px; border-bottom: 1px solid #ddd;">เหลือง</td><td style="padding:10px; border-bottom: 1px solid #ddd;">5,000 - 6,000</td></tr>
+                        <tr><td style="padding:10px;"><b>M</b></td><td style="padding:10px;">ส้ม-แดง</td><td style="padding:10px;">2,500 - 3,500</td></tr>
+                    </table>
+                    <p style="margin-top:15px;"><b>แผนภาพ H-R (Hertzsprung-Russel Diagram):</b> ใช้แสดงความสัมพันธ์ระหว่าง <b>ความสว่าง</b> และ <b>อุณหภูมิผิว</b> ของดาวฤกษ์ ทำให้แยกกลุ่มดาวได้ (เช่น ดาวในแถบลำดับหลัก, ดาวยักษ์, ดาวแคระขาว)</p>
+                </div>
+            `,
+            tab3: `
+                <div style="line-height: 1.8;">
+                    <h2 style="color: #2e7d32;"><span class="emoji">🔥</span> 3. กำเนิดแหล่งพลังงาน</h2>
+                    <p>ดาวฤกษ์ถือกำเนิดจากการรวมตัวและยุบตัวของ <b>เนบิวลา (Nebula)</b> ซึ่งประกอบด้วยอนุภาค แก๊สไฮโดรเจน และฝุ่น เมื่อมวลยุบตัว ความดันและอุณหภูมิจะสูงขึ้นจนเกิด <b>ดาวฤกษ์ก่อนเกิด (Protostar)</b></p>
+                    <hr style="border-top:1px dashed #ccc; margin:15px 0;">
+                    <h3 style="color: #c62828;">⚛️ ปฏิกิริยาเทอร์โมนิวเคลียร์</h3>
+                    <p>แหล่งพลังงานของดาวฤกษ์เกิดที่ใจกลาง เกิดจากการหลอมรวมนิวเคลียสของ <b>ไฮโดรเจน 4 ตัว</b> กลายเป็น <b>ฮีเลียม 1 ตัว</b> มวลที่หายไปจะเปลี่ยนเป็นพลังงานมหาศาล ($E=mc^2$) ปฏิกิริยาหลักมี 2 แบบ:</p>
+                    <ol>
+                        <li style="margin-bottom: 10px;"><b>ปฏิกิริยาลูกโซ่โปรตอน-โปรตอน (p-p chain):</b><br>มักเกิดขึ้นในดาวฤกษ์มวลน้อยถึงปานกลาง (รวมถึงดวงอาทิตย์ของเรา)</li>
+                        <li><b>วัฏจักรคาร์บอน ไนโตรเจน ออกซิเจน (CNO cycle):</b><br>มักเกิดขึ้นในดาวฤกษ์ <b>มวลมาก</b> ที่มีอุณหภูมิใจกลางสูงมาก</li>
+                    </ol>
+                </div>
+            `,
+            tab4: `
+                <div style="line-height: 1.8;">
+                    <h2 style="color: #6a1b9a;"><span class="emoji">🌌</span> 4. วิวัฒนาการและจุดจบของดาวฤกษ์</h2>
+                    <p>จุดจบของดาวฤกษ์ขึ้นอยู่กับ <b>"มวลตั้งต้น"</b> (Initial Mass) ดังนี้:</p>
+                    <ul>
+                        <li><b style="color:#d84315;">1. มวลน้อยกว่า 0.08 เท่าของดวงอาทิตย์ (ดาวแท้ง):</b><br>
+                        อุณหภูมิไม่พอเกิดปฏิกิริยานิวเคลียร์ กลายเป็น <b>ดาวแคระน้ำตาล (Brown Dwarf)</b></li>
+                        <br>
+                        <li><b style="color:#fbc02d;">2. มวลคล้ายดวงอาทิตย์ (0.08 - 9 เท่า):</b><br>
+                        ดาว ➡️ ขยายตัวเป็น <b>ดาวยักษ์แดง (Red Giant)</b> ➡️ ผิวนอกกระจายเป็นเนบิวลาดาวเคราะห์ ➡️ แกนกลางกลายเป็น <b>ดาวแคระขาว (White Dwarf)</b></li>
+                        <br>
+                        <li><b style="color:#1565c0;">3. มวลสูง (9 - 25 เท่า):</b><br>
+                        ดาว ➡️ ขยายเป็นดาวยักษ์ใหญ่สีแดง ➡️ ระเบิดรุนแรงเรียกว่า <b>ซูเปอร์โนวา (Supernova)</b> ➡️ แกนยุบตัวเป็น <b>ดาวนิวตรอน (Neutron Star)</b></li>
+                        <br>
+                        <li><b style="color:#4a148c;">4. มวลสูงมาก (มากกว่า 25 เท่า):</b><br>
+                        เกิดซูเปอร์โนวา ➡️ แรงโน้มถ่วงมหาศาลยุบตัวจนแสงหนีไม่ได้ กลายเป็น <b>หลุมดำ (Black Hole)</b></li>
+                    </ul>
+                </div>
+            `
+        };
+
+        // --- ตัวแปรและ State Management ---
+        let allUsersData = JSON.parse(localStorage.getItem("starCourseUsers")) || {};
+        let currentUser = null;
+        let testType = ""; 
+        let currentQ = 0;
+        let score = 0;
+        let timerInt;
+        let timeLeft = 30;
+        let currentTestQuestions = [];
+
+        window.onload = () => {
+            const sessionUser = sessionStorage.getItem("currentSessionUser");
+            if (sessionUser && allUsersData[sessionUser]) {
+                currentUser = sessionUser;
+                showStudentDashboard();
+            }
+        };
+
+        // --- Custom Alert System ---
+        function showCustomAlert(msg, title="แจ้งเตือน") {
+            document.getElementById("customAlertTitle").innerText = title;
+            document.getElementById("customAlertMessage").innerText = msg;
+            document.getElementById("customAlertBox").classList.add("show");
+        }
+        function closeCustomAlert() {
+            document.getElementById("customAlertBox").classList.remove("show");
+        }
+
+        // --- Auth Functions ---
+        function loginStudent() {
+            const name = document.getElementById("usernameInput").value.trim();
+            if (!name) {
+                showCustomAlert("โปรดกรอกชื่อ-นามสกุลก่อนเข้าสู่บทเรียน 🧑‍🚀");
+                return;
+            }
+            
+            if (!allUsersData[name]) {
+                allUsersData[name] = { preScore: null, postScore: null };
+                saveData();
+            }
+            currentUser = name;
+            sessionStorage.setItem("currentSessionUser", name);
+            showStudentDashboard();
+        }
+
+        function openTeacherModal() {
+            document.getElementById("teacherModal").classList.add("show");
+            document.getElementById("modalTeacherPass").value = "";
+            document.getElementById("teacherLoginError").classList.add("hidden");
+            setTimeout(() => document.getElementById("modalTeacherPass").focus(), 100);
+        }
+
+        function closeTeacherModal() {
+            document.getElementById("teacherModal").classList.remove("show");
+        }
+
+        function submitTeacherLogin() {
+            const pass = document.getElementById("modalTeacherPass").value;
+            if (pass === "N241356") {
+                closeTeacherModal();
+                document.getElementById("loginSection").classList.add("hidden");
+                document.getElementById("teacherDashboard").classList.remove("hidden");
+                renderTeacherTable();
+            } else {
+                document.getElementById("teacherLoginError").classList.remove("hidden");
+            }
+        }
+
+        function logout() {
+            sessionStorage.removeItem("currentSessionUser");
+            currentUser = null;
+            window.location.reload();
+        }
+
+        function saveData() {
+            localStorage.setItem("starCourseUsers", JSON.stringify(allUsersData));
+        }
+
+        function showStudentDashboard() {
+            document.getElementById("loginSection").classList.add("hidden");
+            document.getElementById("mainDashboard").classList.remove("hidden");
+            document.getElementById("displayName").innerText = currentUser;
+            checkProgress();
+        }
+
+        function checkProgress() {
+            const userData = allUsersData[currentUser];
+            if (userData.preScore !== null) {
+                // ปลดล็อกเมนูอื่นๆ โดยลบคลาส locked ออกเพื่อให้แท็บแสดงสีสันที่แท้จริง
+                document.querySelectorAll(".folder-tab.locked").forEach(btn => {
+                    btn.classList.remove("locked");
+                });
+                const preBtn = document.getElementById("btnPre");
+                preBtn.innerHTML = `📝 สอบก่อนเรียน (${userData.preScore}/15)`;
+            }
+            if (userData.postScore !== null) {
+                const postBtn = document.getElementById("btnPost");
+                postBtn.innerHTML = `✅ สอบหลังเรียน (${userData.postScore}/15)`;
+            }
+        }
+
+        // --- Helper จัดการแท็บที่กำลังทำงาน ---
+        function setActiveTab(btnId) {
+            document.querySelectorAll('.folder-tab').forEach(tab => tab.classList.remove('active'));
+            if(btnId) {
+                const btn = document.getElementById(btnId);
+                if(btn) btn.classList.add('active');
+            }
+        }
+
+        function showContent(type) {
+            const userData = allUsersData[currentUser];
+            if(userData.preScore === null) {
+                showCustomAlert("⚠️ ต้องทำแบบทดสอบก่อนเรียนให้เสร็จก่อน จึงจะปลดล็อกเนื้อหาได้");
+                return;
+            }
+            
+            // ตั้งค่าแท็บ
+            if (type === 'tab1') setActiveTab('btnTab1');
+            if (type === 'tab2') setActiveTab('btnTab2');
+            if (type === 'tab3') setActiveTab('btnTab3');
+            if (type === 'tab4') setActiveTab('btnTab4');
+            if (type === 'game') setActiveTab('btnGame');
+            if (type === 'progress') setActiveTab('btnProg');
+
+            const area = document.getElementById("contentArea");
+            area.innerHTML = "";
+            area.classList.remove("hidden");
+
+            if (contentTabs[type]) {
+                area.innerHTML = contentTabs[type];
+            } else if (type === 'game') {
+                initGame(area);
+            } else if (type === 'progress') {
+                showProgress(area);
+            }
+            // Scroll down
+            setTimeout(() => area.scrollIntoView({ behavior: 'smooth' }), 100);
+        }
+
+        function openTest(type) {
+            const userData = allUsersData[currentUser];
+            if (type === 'post' && userData.preScore === null) {
+                showCustomAlert("⚠️ ต้องทำแบบทดสอบก่อนเรียนและศึกษาเนื้อหาก่อน!");
+                return;
+            }
+            if(userData[`${type}Score`] !== null) {
+                if(!confirm(`คุณเคยทำแบบทดสอบนี้ไปแล้ว ได้คะแนน ${userData[`${type}Score`]}/15\nต้องการทำใหม่และบันทึกคะแนนใหม่หรือไม่?`)) return;
+            }
+
+            if (type === 'pre') setActiveTab('btnPre');
+            if (type === 'post') setActiveTab('btnPost');
+
+            testType = type;
+            currentQ = 0;
+            score = 0;
+            
+            // คัดลอกคำถามเพื่อไม่ให้กระทบต้นฉบับ
+            currentTestQuestions = JSON.parse(JSON.stringify(qaData));
+            
+            if (type === 'post') {
+                currentTestQuestions.forEach(q => {
+                    q.options.sort(() => Math.random() - 0.5);
+                });
+                currentTestQuestions.sort(() => Math.random() - 0.5);
+            }
+            
+            const area = document.getElementById("contentArea");
+            area.classList.remove("hidden");
+            area.scrollIntoView({ behavior: 'smooth' });
+            renderTest();
+        }
+
+        function renderTest() {
+            if (currentQ >= currentTestQuestions.length) {
+                endTest();
+                return;
+            }
+
+            const qData = currentTestQuestions[currentQ];
+            let html = `
+                <div class="text-center">
+                    <h2 style="color:#13244F;">แบบทดสอบ${testType === 'pre' ? 'ก่อน' : 'หลัง'}เรียน</h2>
+                    <p style="font-size: 18px;">ข้อที่ ${currentQ + 1} / 15</p>
+                    <div class="timer" id="timerDisplay">⏳ เวลา: 30s</div>
+                    <h3 style="margin-top:20px; text-align: left; line-height: 1.5; color: #333;">${qData.q}</h3>
+                    <div class="options-grid">
+            `;
+            
+            qData.options.forEach((opt) => {
+                const encoded = btoa(unescape(encodeURIComponent(opt)));
+                html += `<button class="btn opt-btn hover-lift" onclick="submitAnswer('${encoded}')">${opt}</button>`;
+            });
+
+            html += `</div></div>`;
+            document.getElementById("contentArea").innerHTML = html;
+
+            timeLeft = 30;
+            clearInterval(timerInt);
+            updateTimerDisplay();
+            
+            timerInt = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if(timeLeft <= 0) {
+                    clearInterval(timerInt);
+                    currentQ++; // หมดเวลาถือว่าข้าม/ผิด
+                    renderTest(); 
+                }
+            }, 1000);
+        }
+        
+        function updateTimerDisplay() {
+            const display = document.getElementById("timerDisplay");
+            display.innerText = `⏳ เวลา: ${timeLeft}s`;
+            if (timeLeft <= 5) display.style.color = "red";
+            else display.style.color = "#FF4B2B";
+        }
+
+        function submitAnswer(encodedOpt) {
+            clearInterval(timerInt);
+            const selected = decodeURIComponent(escape(atob(encodedOpt)));
+            if (selected === currentTestQuestions[currentQ].ans) {
+                score++;
+            }
+            currentQ++;
+            renderTest();
+        }
+
+        function endTest() {
+            allUsersData[currentUser][`${testType}Score`] = score;
+            saveData();
+            
+            const area = document.getElementById("contentArea");
+            area.innerHTML = `
+                <div class="text-center" style="margin-top: 20px;">
+                    <h2 style="color:#1B5E20;">🎉 ทดสอบเสร็จสิ้น!</h2>
+                    <h3>คุณได้คะแนน <span style="color:#d81b60; font-size:30px;">${score}</span> / 15</h3>
+                    <button class="btn btn-primary" onclick="document.getElementById('contentArea').classList.add('hidden'); window.scrollTo(0,0);">กลับสู่เมนูหลัก</button>
+                </div>
+            `;
+            checkProgress();
+        }
+
+        function showProgress(area) {
+            const userData = allUsersData[currentUser];
+            const pre = userData.preScore;
+            const post = userData.postScore;
+            
+            let html = `
+                <div class="text-center">
+                    <h2 style="color: #4a148c;">📈 พัฒนาการของฉัน</h2>
+                    <div style="display:flex; justify-content:space-around; flex-wrap:wrap; margin:30px 0;">
+                        <div style="background:#fff; padding:20px; border-radius:15px; width:40%; min-width:200px; margin-bottom:10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                            <h3 style="color:#d32f2f; margin:0;">คะแนนก่อนเรียน</h3>
+                            <h1 style="margin:10px 0; color:#333;">${pre !== null ? pre : '-'} <span style="font-size:16px;">/15</span></h1>
+                        </div>
+            `;
+
+            if (post !== null) {
+                html += `
+                        <div style="background:#fff; padding:20px; border-radius:15px; width:40%; min-width:200px; margin-bottom:10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                            <h3 style="color:#2e7d32; margin:0;">คะแนนหลังเรียน</h3>
+                            <h1 style="margin:10px 0; color:#333;">${post} <span style="font-size:16px;">/15</span></h1>
+                        </div>
+                    </div>
+                    <hr style="border-top:1px dashed #4a148c; opacity:0.3;">
+                `;
+                const diff = post - pre;
+                if (diff > 0) {
+                    html += `<h3 style="color:#333;">🎉 ยอดเยี่ยม! คุณพัฒนาขึ้น <span style="color:#d81b60; font-size:1.5em;">${diff}</span> คะแนน<br>ระดับคุณภาพ: <span style="color:#fbc02d;">🌟 ดีเยี่ยม 🌟</span></h3>`;
+                } else if (diff === 0) {
+                    html += `<h3 style="color:#333;">👍 ทำได้ดี! ความรู้ของคุณคงที่ ลองทบทวนอีกนิด<br>ระดับคุณภาพ: 📚 ดี 📚</h3>`;
+                } else {
+                    html += `<h3 style="color:#333;">💪 สู้ๆ! คะแนนลดลง กลับไปอ่านทบทวนเนื้อหาใหม่นะ<br>ระดับคุณภาพ: 🚀 พยายามอีกนิด 🚀</h3>`;
+                }
+            } else {
+                html += `</div><p><i>(กรุณาทำแบบทดสอบหลังเรียนเพื่อดูผลการพัฒนา)</i></p>`;
+            }
+
+            html += `</div>`;
+            area.innerHTML = html;
+        }
+
+        function renderTeacherTable() {
+            const tbody = document.getElementById("studentTableBody");
+            tbody.innerHTML = "";
+            let count = 0;
+            for (let name in allUsersData) {
+                const data = allUsersData[name];
+                const pre = data.preScore !== null ? data.preScore : "ยังไม่สอบ";
+                const post = data.postScore !== null ? data.postScore : "ยังไม่สอบ";
+                
+                let dev = "-";
+                if (data.preScore !== null && data.postScore !== null) {
+                    const diff = data.postScore - data.preScore;
+                    dev = diff > 0 ? `<span style="color:green;">+${diff}</span>` : diff < 0 ? `<span style="color:red;">${diff}</span>` : "0";
+                }
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${name}</td>
+                        <td>${pre}</td>
+                        <td>${post}</td>
+                        <td>${dev}</td>
+                    </tr>
+                `;
+                count++;
+            }
+            if (count === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="text-center">ยังไม่มีข้อมูลผู้เรียน</td></tr>`;
+            }
+        }
+
+        function clearAllData() {
+            if(confirm("⚠️ คำเตือน: คุณต้องการลบข้อมูลคะแนนของผู้เรียนทั้งหมดหรือไม่? การกระทำนี้ไม่สามารถยกเลิกได้")) {
+                localStorage.removeItem("starCourseUsers");
+                allUsersData = {};
+                renderTeacherTable();
+                alert("ลบข้อมูลสำเร็จ");
+            }
+        }
+
+        let flippedCards = [];
+        let matchedPairs = 0;
+        
+        function initGame(area) {
+            // 8 คู่ = 16 การ์ด
+            const pairs = [
+                { id: 1, text: "ดวงอาทิตย์" }, { id: 1, text: "สเปกตรัม G" },
+                { id: 2, text: "สีน้ำเงิน" }, { id: 2, text: "อุณหภูมิผิวสูงมาก" },
+                { id: 3, text: "มวลน้อยกว่า 0.08 M" }, { id: 3, text: "ดาวแคระน้ำตาล" },
+                { id: 4, text: "เนบิวลา" }, { id: 4, text: "แหล่งกำเนิดดาว" },
+                { id: 5, text: "ดาวแคระขาว" }, { id: 5, text: "จุดจบของดวงอาทิตย์" },
+                { id: 6, text: "พารัลแลกซ์" }, { id: 6, text: "การหาระยะห่างดาว" },
+                { id: 7, text: "หลุมดำ" }, { id: 7, text: "ดาวมวลสูงมาก (>25M)" },
+                { id: 8, text: "10 พาร์เซก" }, { id: 8, text: "ความส่องสว่างสัมบูรณ์" }
+            ];
+            
+            pairs.sort(() => Math.random() - 0.5);
+            
+            let html = `
+                <div class="text-center">
+                    <h2 style="color: #f57f17;">🎮 เกมจับคู่: ดาวฤกษ์</h2>
+                    <p>คลิกเพื่อเปิดการ์ดและจับคู่คำที่มีความสัมพันธ์กัน (ทั้งหมด 8 คู่)</p>
+                    <div class="game-grid" id="gameBoard">
+            `;
+            
+            pairs.forEach((p, idx) => {
+                html += `<div class="game-card hover-lift" data-id="${p.id}" onclick="flipCard(this)">
+                            <span class="card-text hidden" style="pointer-events:none;">${p.text}</span>
+                            <span class="card-cover" style="font-size:24px;">❓</span>
+                         </div>`;
+            });
+            
+            html += `</div>
+                    <p id="gameStatus" style="margin-top:20px; font-weight:bold; font-size:18px; color:#c62828;"></p>
+                    <button class="btn btn-warning hidden" id="btnReplay" onclick="showContent('game')">เล่นอีกครั้ง 🔄</button>
+                </div>`;
+                
+            area.innerHTML = html;
+            matchedPairs = 0;
+            flippedCards = [];
+        }
+
+        function flipCard(cardEl) {
+            if (cardEl.classList.contains("matched") || cardEl.classList.contains("selected")) return;
+            if (flippedCards.length >= 2) return;
+
+            // แสดงข้อความ ซ่อนไอคอน
+            cardEl.querySelector('.card-text').classList.remove('hidden');
+            cardEl.querySelector('.card-cover').classList.add('hidden');
+            cardEl.classList.add("selected");
+            
+            flippedCards.push(cardEl);
+
+            if (flippedCards.length === 2) {
+                const id1 = flippedCards[0].getAttribute("data-id");
+                const id2 = flippedCards[1].getAttribute("data-id");
+                
+                setTimeout(() => {
+                    if (id1 === id2) {
+                        flippedCards[0].classList.replace("selected", "matched");
+                        flippedCards[1].classList.replace("selected", "matched");
+                        matchedPairs++;
+                        if(matchedPairs === 8) {
+                            document.getElementById("gameStatus").innerText = "🎉 ยินดีด้วย! คุณจับคู่ถูกต้องทั้งหมด 🎊";
+                            document.getElementById("gameStatus").style.color = "#2E7D32";
+                            document.getElementById("btnReplay").classList.remove("hidden");
+                        }
+                    } else {
+                        // ปิดการ์ดกลับ
+                        flippedCards.forEach(c => {
+                            c.classList.remove("selected");
+                            c.querySelector('.card-text').classList.add('hidden');
+                            c.querySelector('.card-cover').classList.remove('hidden');
+                        });
+                    }
+                    flippedCards = [];
+                }, 1000);
+            }
+        }
+    </script>
+</body>
+</html>
