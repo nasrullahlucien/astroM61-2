@@ -519,7 +519,7 @@
         };
 
         // --- ตัวแปรและ State Management ---
-        const scriptURL = 'https://script.google.com/macros/s/AKfycbwzInYp1RuNFLQQ9VxQQBoQ7FEIDnAJ3Mf5Ez6L0hh4JeoXmFACrKABzMLSxsiMUsAD/exec';
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbzlIlW1ys1tOP2OQw8kZ4JqvSoC4JBUGxVhK-roRx1ls0wvUPyy4hkggjUJBAhMNowjdA/exec';
         let allUsersData = JSON.parse(localStorage.getItem("starCourseUsers")) || {};
         let currentUser = null;
         let testType = ""; 
@@ -571,15 +571,22 @@
             // บันทึก Local ทันทีเพื่อให้ UI ทำงานต่อได้
             localStorage.setItem("starCourseUsers", JSON.stringify(allUsersData));
             
-            // ส่งข้อมูลอัปเดตไป Google Sheets
-            const formData = new FormData();
-            formData.append('action', 'update');
-            formData.append('name', name);
-            formData.append('preScore', allUsersData[name].preScore !== null ? allUsersData[name].preScore : '');
-            formData.append('postScore', allUsersData[name].postScore !== null ? allUsersData[name].postScore : '');
+            // ส่งข้อมูลอัปเดตไป Google Sheets (ปรับรูปแบบข้อมูลเพื่อแก้ปัญหาไม่ลง Sheet)
+            const params = new URLSearchParams();
+            params.append('action', 'update');
+            params.append('name', name);
+            params.append('preScore', allUsersData[name].preScore !== null ? allUsersData[name].preScore : '');
+            params.append('postScore', allUsersData[name].postScore !== null ? allUsersData[name].postScore : '');
 
             try {
-                await fetch(scriptURL, { method: 'POST', body: formData });
+                await fetch(scriptURL, { 
+                    method: 'POST', 
+                    body: params,
+                    mode: 'no-cors', /* ข้ามการตรวจสอบ CORS ของเบราว์เซอร์ */
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    }
+                });
             } catch(e) {
                 console.error("Save Error", e);
             }
@@ -891,11 +898,18 @@
                 localStorage.removeItem("starCourseUsers");
                 allUsersData = {};
                 
-                // ส่งคำสั่งลบไปที่ Google Sheets
-                const formData = new FormData();
-                formData.append('action', 'clear');
+                // ส่งคำสั่งลบไปที่ Google Sheets (ปรับรูปแบบข้อมูล)
+                const params = new URLSearchParams();
+                params.append('action', 'clear');
                 try {
-                    await fetch(scriptURL, { method: 'POST', body: formData });
+                    await fetch(scriptURL, { 
+                        method: 'POST', 
+                        body: params,
+                        mode: 'no-cors',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded'
+                        }
+                    });
                 } catch(e) {
                     console.error("Clear error", e);
                 }
