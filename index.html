@@ -286,9 +286,33 @@
             background: rgba(255,255,255,0.2); transform: translateY(-3px);
             box-shadow: 0 5px 15px rgba(255, 215, 0, 0.25); border-color: var(--accent); color: #fff;
         }
+
+        /* Loading Overlay สำหรับ Google Sheets */
+        .loading-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(7, 11, 25, 0.85); backdrop-filter: blur(8px); z-index: 9999;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            color: #fff;
+            opacity: 1; transition: opacity 0.3s ease;
+        }
+        .loading-overlay.hidden {
+            opacity: 0; pointer-events: none; display: flex; /* ให้โครงสร้างยังอยู่เพื่อทำอนิเมชั่น fade */
+        }
+        .spinner {
+            width: 60px; height: 60px; border: 5px solid rgba(255,255,255,0.2);
+            border-top-color: var(--accent); border-radius: 50%;
+            animation: spin 1s linear infinite; margin-bottom: 20px;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
     </style>
 </head>
 <body>
+
+    <!-- Loading Screen (Google Sheets Sync) -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="spinner"></div>
+        <h3 id="loadingText" class="title-highlight">กำลังเชื่อมต่อฐานข้อมูล... 🛰️</h3>
+    </div>
 
     <div class="background-wrapper">
         <div class="stars"></div>
@@ -404,7 +428,7 @@
             { q: "ดาวฤกษ์ที่มีโชติมาตรต่างกัน 1 ระดับ จะมีความส่องสว่างต่างกันกี่เท่า?", ans: "2.512 เท่า", options: ["1.5 เท่า", "2 เท่า", "2.512 เท่า", "10 เท่า"] },
             { q: "ดาวฤกษ์ที่สังเกตด้วยตาเปล่าเห็นแสงริบหรี่ที่สุด มีโชติมาตรปรากฏเป็นเท่าใด?", ans: "6", options: ["1", "3", "6", "10"] },
             { q: "แผนภาพ H-R (Hertzsprung-Russel) ใช้แสดงความสัมพันธ์ระหว่างสิ่งใด?", ans: "ความสว่าง และ อุณหภูมิผิว", options: ["อายุ และ มวลของดาว", "ความสว่าง และ อุณหภูมิผิว", "ระยะทาง และ ความสว่าง", "ขนาด และ ชนิดของดาวเคราะห์"] },
-            { q: "จากตารางสเปกตรัม ดาวที่มีสเปกตรัมชนิด O จะมีสีอะไรและอุณหภูมิเป็นอย่างไร?", ans: "สีน้ำเงิน, อุณหภูมิสูงที่สุด", options: ["สีแดง, อุณหภูมิต่ำที่สุด", "สีเหลือง, อุณหภูมิปานกลาง", "สีน้ำเงิน, อุณหภูมิสูงที่สุด", "สีขาว, อุณหภูมิต่ำที่สุด"] },
+            { q: "จากตารางสเปกตรัม ดาวที่มีสเปกตรัมชนิด O จะมีสีอะไรและอุณหภูมิเป็นอย่างไร?", ans: "สีน้ำเงิน-ขาว, อุณหภูมิสูงที่สุด", options: ["สีแดง, อุณหภูมิต่ำที่สุด", "สีเหลือง, อุณหภูมิปานกลาง", "สีน้ำเงิน-ขาว, อุณหภูมิสูงที่สุด", "สีขาว, อุณหภูมิต่ำที่สุด"] },
             { q: "ดวงอาทิตย์ของเรา จัดอยู่ในสเปกตรัมชนิดใด?", ans: "G", options: ["O", "B", "G", "M"] },
             { q: "การหาระยะห่างของดาวด้วยวิธีพารัลแลกซ์ (Parallax) ใช้ได้ดีกับดาวที่อยู่ระยะไม่เกินเท่าใด?", ans: "100 พาร์เซก", options: ["10 พาร์เซก", "100 พาร์เซก", "1,000 พาร์เซก", "ไม่มีขีดจำกัด"] },
             { q: "วัฏจักรคาร์บอน ไนโตรเจน และออกซิเจน (CNO cycle) มักจะเกิดในดาวฤกษ์ประเภทใด?", ans: "ดาวฤกษ์มวลมาก", options: ["ดาวฤกษ์มวลน้อย", "ดาวแคระขาว", "ดาวฤกษ์มวลมาก", "ดาวแคระน้ำตาล"] },
@@ -412,7 +436,7 @@
             { q: "เมื่อดวงอาทิตย์ของเราเผาผลาญเชื้อเพลิงไฮโดรเจนหมด จะขยายตัวกลายเป็นสิ่งใด?", ans: "ดาวยักษ์แดง (Red Giant)", options: ["ดาวยักษ์ใหญ่สีน้ำเงิน", "ดาวยักษ์แดง (Red Giant)", "ซูเปอร์โนวา", "หลุมดำ"] },
             { q: "จุดจบวาระสุดท้ายของดวงอาทิตย์ (แกนกลางยุบตัวลง) จะกลายเป็นสิ่งใด?", ans: "ดาวแคระขาว (White Dwarf)", options: ["ดาวแคระขาว (White Dwarf)", "ดาวนิวตรอน", "หลุมดำ", "พัลซาร์"] },
             { q: "วิวัฒนาการจุดจบของดาวฤกษ์มวลสูงมาก (มากกว่า 25 เท่าของดวงอาทิตย์) คืออะไร?", ans: "หลุมดำ (Black Hole)", options: ["ดาวแคระขาว", "หลุมดำ (Black Hole)", "ดาวยักษ์แดง", "ดาวแคระน้ำตาล"] },
-            { q: "ดาวฤกษ์ที่มีอุณหภูมิผิวต่ำที่สุด (2,500-3,500 K) คือสเปกตรัมชนิดใดและมีสีอะไร?", ans: "M, แดง", options: ["O, สีน้ำเงิน", "A, สีขาว", "G, สีเหลือง", "M, แดง"] }
+            { q: "ดาวฤกษ์ที่มีอุณหภูมิผิวต่ำที่สุด (2,500-3,500 K) คือสเปกตรัมชนิดใดและมีสีอะไร?", ans: "M, สีส้ม-แดง", options: ["O, สีน้ำเงิน", "A, สีขาว", "G, สีเหลือง", "M, สีส้ม-แดง"] }
         ];
 
         // --- เนื้อหาบทเรียน ---
@@ -495,6 +519,7 @@
         };
 
         // --- ตัวแปรและ State Management ---
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbxEzrs7KOg-BEUUnr5WDLhJ2-40EH59D9BIw4JnJL9uIPdNyjwuKRqfzAjmLEHykzgH/exec';
         let allUsersData = JSON.parse(localStorage.getItem("starCourseUsers")) || {};
         let currentUser = null;
         let testType = ""; 
@@ -522,20 +547,65 @@
             document.getElementById("customAlertBox").classList.remove("show");
         }
 
-        // --- Auth Functions ---
-        function loginStudent() {
+        // --- ระบบฐานข้อมูล Google Sheets & Auth Functions ---
+        function showLoading(text="กำลังโหลด...") {
+            document.getElementById("loadingText").innerText = text;
+            document.getElementById("loadingOverlay").classList.remove("hidden");
+        }
+        function hideLoading() {
+            document.getElementById("loadingOverlay").classList.add("hidden");
+        }
+
+        async function fetchAllDataFromSheet() {
+            try {
+                let res = await fetch(scriptURL + "?action=getAll");
+                let data = await res.json();
+                allUsersData = data;
+                localStorage.setItem("starCourseUsers", JSON.stringify(allUsersData));
+            } catch(e) {
+                console.warn("ไม่สามารถดึงข้อมูลจาก Sheet ได้, ใช้ข้อมูล Local", e);
+            }
+        }
+
+        async function saveDataToSheet(name) {
+            // บันทึก Local ทันทีเพื่อให้ UI ทำงานต่อได้
+            localStorage.setItem("starCourseUsers", JSON.stringify(allUsersData));
+            
+            // ส่งข้อมูลอัปเดตไป Google Sheets
+            const formData = new FormData();
+            formData.append('action', 'update');
+            formData.append('name', name);
+            formData.append('preScore', allUsersData[name].preScore !== null ? allUsersData[name].preScore : '');
+            formData.append('postScore', allUsersData[name].postScore !== null ? allUsersData[name].postScore : '');
+
+            try {
+                await fetch(scriptURL, { method: 'POST', body: formData });
+            } catch(e) {
+                console.error("Save Error", e);
+            }
+        }
+
+        async function loginStudent() {
             const name = document.getElementById("usernameInput").value.trim();
             if (!name) {
                 showCustomAlert("โปรดกรอกชื่อ-นามสกุลก่อนเข้าสู่บทเรียน 🧑‍🚀");
                 return;
             }
             
+            showLoading("กำลังเข้าสู่ระบบและซิงค์ข้อมูล... 🛰️");
+            
+            // ดึงข้อมูลล่าสุดจาก Sheets ก่อนเริ่ม
+            await fetchAllDataFromSheet();
+            
             if (!allUsersData[name]) {
                 allUsersData[name] = { preScore: null, postScore: null };
-                saveData();
+                await saveDataToSheet(name); // บันทึกรายชื่อใหม่ลงฐานข้อมูลทันที
             }
+            
             currentUser = name;
             sessionStorage.setItem("currentSessionUser", name);
+            
+            hideLoading();
             showStudentDashboard();
         }
 
@@ -550,10 +620,15 @@
             document.getElementById("teacherModal").classList.remove("show");
         }
 
-        function submitTeacherLogin() {
+        async function submitTeacherLogin() {
             const pass = document.getElementById("modalTeacherPass").value;
             if (pass === "N241356") {
                 closeTeacherModal();
+                
+                showLoading("กำลังโหลดข้อมูลผู้เรียนทั้งหมด... 📊");
+                await fetchAllDataFromSheet(); // โหลดข้อมูลล่าสุดจาก Google Sheets
+                hideLoading();
+                
                 document.getElementById("loginSection").classList.add("hidden");
                 document.getElementById("teacherDashboard").classList.remove("hidden");
                 renderTeacherTable();
@@ -566,10 +641,6 @@
             sessionStorage.removeItem("currentSessionUser");
             currentUser = null;
             window.location.reload();
-        }
-
-        function saveData() {
-            localStorage.setItem("starCourseUsers", JSON.stringify(allUsersData));
         }
 
         function showStudentDashboard() {
@@ -723,9 +794,13 @@
             renderTest();
         }
 
-        function endTest() {
+        async function endTest() {
+            showLoading("กำลังบันทึกคะแนนลงระบบฐานข้อมูล... ☁️");
             allUsersData[currentUser][`${testType}Score`] = score;
-            saveData();
+            
+            // ส่งคะแนนขึ้น Google Sheets
+            await saveDataToSheet(currentUser);
+            hideLoading();
             
             const area = document.getElementById("contentArea");
             area.innerHTML = `
@@ -808,12 +883,26 @@
             }
         }
 
-        function clearAllData() {
+        async function clearAllData() {
             if(confirm("⚠️ คำเตือน: คุณต้องการลบข้อมูลคะแนนของผู้เรียนทั้งหมดหรือไม่? การกระทำนี้ไม่สามารถยกเลิกได้")) {
+                showLoading("กำลังลบข้อมูลในฐานข้อมูล... 🗑️");
+                
+                // ลบใน Local
                 localStorage.removeItem("starCourseUsers");
                 allUsersData = {};
+                
+                // ส่งคำสั่งลบไปที่ Google Sheets
+                const formData = new FormData();
+                formData.append('action', 'clear');
+                try {
+                    await fetch(scriptURL, { method: 'POST', body: formData });
+                } catch(e) {
+                    console.error("Clear error", e);
+                }
+                
+                hideLoading();
                 renderTeacherTable();
-                alert("ลบข้อมูลสำเร็จ");
+                showCustomAlert("ลบข้อมูลสำเร็จ", "เสร็จสิ้น");
             }
         }
 
